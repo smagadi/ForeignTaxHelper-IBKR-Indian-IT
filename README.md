@@ -1,4 +1,4 @@
-# ForiegnTaxHelper
+# ForeignTaxHelper
 
 A tax-report helper for Interactive Brokers account holders. It processes IBKR
 Activity Statement CSV files to calculate foreign stock gains/losses and

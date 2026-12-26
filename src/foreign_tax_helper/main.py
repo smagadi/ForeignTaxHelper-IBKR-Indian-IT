@@ -1,5 +1,5 @@
 def main() -> None:
-    print("Hello from ForiegnTaxHelper!")
+    print("Hello from ForeignTaxHelper!")
 
 
 if __name__ == "__main__":

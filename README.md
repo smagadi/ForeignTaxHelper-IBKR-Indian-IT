@@ -35,6 +35,27 @@ Do not rename the CSV columns or remove the IBKR section headers. The files
 must remain in CSV format. Do not place the generated workbook or personal
 Activity Statements in the source-controlled Git repository.
 
+## SBI TT exchange rates
+
+The report converts USD and EUR transaction values to INR using SBI TT buying
+rates.
+
+At runtime, the program:
+
+1. Downloads the latest SBI USD TT buying-rate archive from the public
+   `sbi-fx-ratekeeper` repository.
+2. Saves a local copy as `inputs/sbi_usd_cache.csv`.
+3. Uses `inputs/sbi_tt_overrides.csv` to replace or supplement the downloaded
+   rates.
+4. If the download fails, falls back to the cached or overridden rates.
+
+The override file contains date and USD-to-INR TT buying-rate columns. The
+script accepts both `date,usd_inr_tt_buy` and `Date,TT_Buy_Rate` formats.
+Override values are applied by exact date.
+
+EUR transactions are converted to USD using the EUR.USD rates found in the
+IBKR Activity Statement Forex trades before the INR/SBI rate is applied.
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
